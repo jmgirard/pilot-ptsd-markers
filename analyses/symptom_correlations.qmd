@@ -275,19 +275,26 @@ Partial Spearman correlations with 95% confidence intervals. Bold values have
 FDR-corrected *p* < .05.
 
 ```{r}
+# Each cell shows r on the first line and its CI, in smaller text, on the
+# second. The CI never wraps.
+ci_style <- "white-space: nowrap; font-size: 0.85em; color: #6c757d;"
+
 task_table <- function(t) {
   results |>
     filter(task == t) |>
     left_join(spec, by = c("feature" = "var")) |>
     mutate(
-      cell = sprintf("%s [%s, %s]", fmt_r(r), fmt_r(CI_low), fmt_r(CI_high)),
-      cell = if_else(significant, paste0("**", cell, "**"), cell),
+      r_text = if_else(significant, sprintf("<strong>%s</strong>", fmt_r(r)), fmt_r(r)),
+      cell = sprintf(
+        '%s<br><span style="%s">[%s, %s]</span>',
+        r_text, ci_style, fmt_r(CI_low), fmt_r(CI_high)
+      ),
       score = score_labels[score]
     ) |>
     select(modality, label, score, cell) |>
     pivot_wider(names_from = score, values_from = cell) |>
     gt(groupname_col = "modality", rowname_col = "label") |>
-    fmt_markdown(columns = -c(modality, label)) |>
+    fmt_passthrough(columns = -c(modality, label), escape = FALSE) |>
     cols_align(align = "center", columns = -label) |>
     tab_header(title = if_else(t == "Account", "Trauma Account", "Impact Statement"))
 }
