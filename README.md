@@ -15,8 +15,15 @@ Preprint: https://doi.org/10.5281/zenodo.23245322
 - `data/`: deidentified behavioral features and model covariates, with a codebook ([data/README.md](data/README.md))
 - `analyses/`: Quarto source files (`.qmd`) for each report
 - `_freeze/`: stored output of each report, so the site rebuilds without running any code
+- `_supplement.yml`: facts about the paper, such as its title, citation, DOIs, and data files
 - `index.qmd`, `_quarto.yml`: website source
+- `_extensions/supplement/`: the shortcodes that show the DOI badge, the download link, the data table, and the licenses
+- `_scripts/`: the scripts that Quarto runs before and after each render, and `report.R`, the R functions that reports can share
 - `docs/`: rendered website (served by GitHub Pages)
+- `GUIDE.md`: the guide for the site's authors
+
+The site follows the template of the
+[supplement](https://github.com/jmgirard/supplement) R package.
 
 ## Reproducing the analyses
 

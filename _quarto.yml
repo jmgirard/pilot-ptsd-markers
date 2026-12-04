@@ -2,15 +2,28 @@ project:
   type: website
   output-dir: docs
   # Every report renders as a page of this site. Computed output is stored in
-  # _freeze/ (tracked), so a project render reuses it and never re-runs a
-  # report. To re-run one report, render it by name; see README.md.
+  # _freeze/ (commit it). A full render reuses it and runs the code of each
+  # report that has no stored output there.
+  # After you change a report, render it by name, then render the whole site,
+  # then commit the report with _freeze/ and docs/. See GUIDE.md.
   render:
     - index.qmd
     - "analyses/*.qmd"
+  # Data files, the symptom severity results file, and paper figures are
+  # published as they are.
   resources:
-    - "data/*.csv"
+    - "data/**"
     - "analyses/*.csv"
-    - ".nojekyll"
+    - "figures/**"
+  # Quarto runs these Lua scripts through Pandoc; they need no R. See
+  # GUIDE.md.
+  pre-render: _scripts/setup.lua
+  post-render: _scripts/nojekyll.lua
+
+# Facts about the paper (title, citation, DOIs, data files) that every page
+# can read.
+metadata-files:
+  - _supplement.yml
 
 execute:
   freeze: true
@@ -40,8 +53,12 @@ website:
     right:
       - icon: github
         href: https://github.com/jmgirard/pilot-ptsd-markers
+  # The license names come from license.code and license.content in
+  # _supplement.yml, and each one links to spdx.org/licenses/<id>.html.
   page-footer:
-    center: "Code: [MIT](https://github.com/jmgirard/pilot-ptsd-markers/blob/main/LICENSE) · Content: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+    center: "Code: {{< supplement-license code >}} · Content: {{< supplement-license content >}}"
+    # The credit. To remove it, delete this comment and the next line.
+    right: "Created with [supplement](https://github.com/jmgirard/supplement)"
 
 format:
   html:
