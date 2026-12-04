@@ -9,6 +9,7 @@ project:
     - "analyses/*.qmd"
   resources:
     - "data/*.csv"
+    - "analyses/*.csv"
     - ".nojekyll"
 
 execute:
@@ -34,6 +35,8 @@ website:
             text: Vocal Feature Analyses
           - href: analyses/visual_analyses.qmd
             text: Visual Feature Analyses
+          - href: analyses/symptom_correlations.qmd
+            text: Symptom Severity and Behavioral Features
     right:
       - icon: github
         href: https://github.com/jmgirard/pilot-ptsd-markers

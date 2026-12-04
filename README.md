@@ -36,9 +36,14 @@ reports were rendered with R 4.6.1, brms 2.23.0, ordbetareg 0.8, cmdstanr
 fresh fit with other software versions or on other hardware reproduces the
 reported estimates up to Monte Carlo error.
 
-The sample demographics report (Table 1) uses participant-level demographic
-and clinical records that are not shared. It cannot be re-rendered from this
-repository. Its source is included for transparency.
+The sample demographics report (Table 1) and the symptom severity report use
+participant-level demographic and clinical records that are not shared. They
+cannot be re-rendered from this repository. Their source is included for
+transparency. The symptom severity report requires correlation 0.8.8.11 or
+later, which tests partial correlations on n − 2 − k degrees of freedom. Until
+that version is on CRAN, install it from GitHub
+(`pak::pak("easystats/correlation")`). The report was rendered with commit
+30ebfff.
 
 ## Rendering the site
 
@@ -62,7 +67,8 @@ records.
    held. If a fit file is missing, brms refits that model, which takes hours
    and stores new estimates.
 2. If the REDCap folder or the participant key is not at the default path in
-   `analyses/demographics.qmd`, set `CMBA_REDCAP_DIR` and `CMBA_KEY_FILE`.
+   `analyses/demographics.qmd` and `analyses/symptom_correlations.qmd`, set
+   `CMBA_REDCAP_DIR` and `CMBA_KEY_FILE`.
 3. Run a full render at the repository root:
 
    ```
