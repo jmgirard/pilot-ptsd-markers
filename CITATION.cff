@@ -26,13 +26,13 @@ authors:
     given-names: Jeffrey M.
     orcid: "https://orcid.org/0000-0002-7359-3746"
     affiliation: "University of Kansas"
-version: 1.1.0
-date-released: "2026-10-09"
+version: 1.2.0
+date-released: "2026-12-04"
 doi: 10.5281/zenodo.23224842
 identifiers:
   - type: doi
     value: 10.5281/zenodo.23266798
-    description: "v1.1.0, the version cited in the article"
+    description: "v1.1.0"
   - type: doi
     value: 10.5281/zenodo.23224843
     description: "v1.0.0"
