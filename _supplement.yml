@@ -1,0 +1,81 @@
+# Facts about the paper and this site. The home page shows the title,
+# citation, contact, Zenodo values, and data files, so edit them here and
+# not in index.qmd. The center of the page footer shows the two licenses.
+# No page shows preprint or authors yet. Values are Markdown, so *Journal* gives
+# italics. Leave a value as "" until you have it. In R, supplement::write_citation() and supplement::write_zenodo()
+# write CITATION.cff and .zenodo.json from the title, citation, version,
+# licenses, authors, and DOIs in this file.
+supplement:
+  paper-title: "A Pilot Study of Visual, Vocal, and Verbal Markers of PTSD"
+  citation: "Yang, Y., Jun, D., Welch, B. M., Sylvia, A., Sprunger, J. G., & Girard, J. M. (2026). *A pilot study of visual, vocal, and verbal markers of PTSD* [Manuscript submitted for publication]. Department of Psychology, University of Kansas."
+  # The version of this site, as three whole numbers such as "1.0.0".
+  # supplement::release_supplement() raises it for each release. Leave it
+  # "" until the first release.
+  version: "1.2.0"
+  # A link to the preprint, if there is one.
+  preprint: "https://doi.org/10.5281/zenodo.23245322"
+  # An email address between < and >, as below, shows as an email link.
+  contact: "Jeffrey M. Girard, Department of Psychology, University of Kansas. <jmgirard@ku.edu>"
+  # SPDX license identifiers. LICENSE and LICENSE-CC-BY.md hold the texts.
+  # The page footer shows a readable name for common ids, such as CC BY 4.0
+  # for CC-BY-4.0, and any other id as written, and links each one to
+  # spdx.org/licenses/<id>.html. SPDX has that page only for the ids it
+  # lists. Write one id of letters and digits, with one . or -
+  # between groups and at most one + at the end. Any other value, such as
+  # "CC BY 4.0", stops the render.
+  license:
+    code: "MIT"
+    content: "CC-BY-4.0"
+  # family is the family name (surname), and given holds the given names.
+  # Write an ORCID iD in the form 0000-0002-1825-0097 (an example iD).
+  authors:
+    - family: "Yang"
+      given: "Yuanyuan"
+      orcid: "0009-0007-3864-111X"
+      affiliation: "University of Kansas"
+    - family: "Jun"
+      given: "Daiil"
+      orcid: "0000-0002-5494-8417"
+      affiliation: "University of Kansas"
+    - family: "Welch"
+      given: "Brett M."
+      orcid: "0000-0001-7267-6235"
+      affiliation: "University of Houston"
+    - family: "Sylvia"
+      given: "Allison"
+      orcid: ""
+      affiliation: "University of Cincinnati College of Medicine"
+    - family: "Sprunger"
+      given: "Joel G."
+      orcid: "0000-0003-4057-2583"
+      affiliation: "University of Cincinnati College of Medicine"
+    - family: "Girard"
+      given: "Jeffrey M."
+      orcid: "0000-0002-7359-3746"
+      affiliation: "University of Kansas"
+  # With Zenodo's GitHub integration turned on for the repository, Zenodo
+  # gives these after the next GitHub release. version-doi names one
+  # release, and concept-doi names all of them. The badge shows version-doi,
+  # or concept-doi when version-doi is empty. Write a DOI such as
+  # "10.5281/zenodo.1234567". A "https://doi.org/" or "doi:" in front is
+  # removed. A value that is not a DOI, such as "doi:" alone, stops the
+  # render.
+  # This site cites the concept DOI, so version-doi stays empty and the
+  # badge shows the concept DOI. v1.2.0 is 10.5281/zenodo.24841658.
+  zenodo:
+    version-doi: ""
+    concept-doi: "10.5281/zenodo.23224842"
+    archive-url: "https://doi.org/10.5281/zenodo.23224842"
+  # Files for the data table on the home page. Paths are relative to this
+  # folder. A file that does not exist stops the render. Use file names
+  # made of letters, digits, ".", "-", and "_", with no two of those
+  # symbols in a row, because Quarto reads each value as Markdown. Windows
+  # cannot use a name that ends in "." or that starts with a device name
+  # such as "con" before its first ".", as in "con.csv".
+  data:
+    - file: data/verbal.csv
+      description: "Word count, LIWC-22 categories, and sentiment ratings"
+    - file: data/vocal.csv
+      description: "Prosodic and voice quality features"
+    - file: data/visual.csv
+      description: "Facial action unit intensities and head pose and motion"
