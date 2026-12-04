@@ -1,0 +1,319 @@
+---
+title: "Symptom Severity and Behavioral Features"
+subtitle: "CAPS-5 Symptom Clusters Within the PTSD Group"
+author: "Jeffrey Girard"
+date: "2026-12-04"
+format:
+  html:
+    code-fold: true
+    toc: true
+---
+
+::: {.callout-note}
+This report reads participant-level CAPS-5 scores that are not publicly
+shared. Because these scores are used only in this supplemental analysis, we
+did not add them to the shared data, to protect participant privacy. The
+report therefore cannot be re-rendered from this repository, and only
+aggregate results are shown. The behavioral features and covariates come from
+the shared data.
+:::
+
+These analyses are descriptive. Within the 48 participants with PTSD, they
+relate CAPS-5 symptom severity to each behavioral feature, to show whether the
+features track symptom dimensions that a comparison of diagnostic groups would
+miss. With 48 participants, the 95% confidence interval around a correlation
+of zero spans about ±.28, and with 270 correlations, some will be
+statistically significant by chance, so *p* values are corrected for the
+number of correlations.
+
+## Setup
+
+```{r}
+#| message: false
+#| label: setup
+
+library(tidyverse)
+library(correlation)
+library(gt)
+
+# cor_test(partial = TRUE) uses n - 2 - k degrees of freedom from version
+# 0.8.8.11 (GitHub: easystats/correlation); earlier versions use n - 2
+stopifnot(packageVersion("correlation") >= "0.8.8.11")
+```
+
+### Data
+
+```{r}
+# Restricted REDCap export and participant key (not shared)
+redcap_dir <- Sys.getenv("CMBA_REDCAP_DIR", r"(Z:\CMBA_PTSD\1_RAWDATA\redCAP)")
+key_file <- Sys.getenv("CMBA_KEY_FILE", r"(X:\CMBA_PTSD\Journal2026\participant_key_PRIVATE.csv)")
+
+participant_key <- read_csv(key_file, col_types = cols(.default = "c"))
+
+item_vars <- paste0("caps_mnth_", 1:20)
+scores <- c("caps_mnth_b", "caps_mnth_c", "caps_mnth_d", "caps_mnth_e", "caps_mnth_total")
+
+# All participants with PTSD were recruited from the clinic
+caps <-
+  read_csv(file.path(redcap_dir, "CMBA-Patients_2022-12-05_1438.csv"), col_types = cols(.default = "c")) |>
+  select(record_id, caps_mnth_ptsd, all_of(c(item_vars, scores))) |>
+  # REDCap stores one row per study event; keep each participant's first nonmissing value
+  summarize(.by = record_id, across(everything(), \(x) first(x, na_rm = TRUE))) |>
+  filter(caps_mnth_ptsd == "1") |>
+  # keep participants in the analyses and switch to their shared participant codes
+  inner_join(participant_key, by = c("record_id" = "original_id")) |>
+  select(participant, all_of(c(item_vars, scores))) |>
+  mutate(across(-participant, as.numeric))
+
+stopifnot(nrow(caps) == 48)
+```
+
+```{r}
+read_features <- function(modality) {
+  read.csv(file.path("..", "data", paste0(modality, ".csv")))
+}
+
+id_cols <- c("participant", "source", "ptsd", "demo_age", "demo_sex", "demo_nonwhite", "task")
+
+df <-
+  read_features("verbal") |>
+  full_join(read_features("vocal"), by = id_cols) |>
+  full_join(read_features("visual"), by = id_cols) |>
+  filter(ptsd == 1) |>
+  inner_join(caps, by = "participant")
+
+stopifnot(nrow(df) == 96)  # 48 participants x 2 tasks
+
+# Feature labels and modality, in table order (as in Table S1)
+spec <- tribble(
+  ~var,          ~label,                         ~modality,
+  "WC",          "Total Word Count",             "Verbal",
+  "i",           "1st Person Singular",          "Verbal",
+  "we",          "1st Person Plural",            "Verbal",
+  "emo_neg",     "Negative Emotion",             "Verbal",
+  "emo_pos",     "Positive Emotion",             "Verbal",
+  "allnone",     "All-or-None",                  "Verbal",
+  "cogproc",     "Cognitive Processes",          "Verbal",
+  "Perception",  "Perception",                   "Verbal",
+  "sentiment",   "Sentiment",                    "Verbal",
+  "SD_Loudness", "SD Loudness",                  "Vocal",
+  "SD_Pitch",    "SD Pitch",                     "Vocal",
+  "PSR",         "Pseudo-Syllable Rate",         "Vocal",
+  "M_Voiced",    "Mean Voiced Regions",          "Vocal",
+  "M_Unvoiced",  "Mean Unvoiced Regions",        "Vocal",
+  "SD_Voiced",   "SD Voiced Regions",            "Vocal",
+  "SD_Unvoiced", "SD Unvoiced Regions",          "Vocal",
+  "CPPS",        "CPPS",                         "Vocal",
+  "H1H2",        "H1-H2",                        "Vocal",
+  "AU04",        "AU4 Brow Lowerer",             "Visual",
+  "AU12",        "AU12 Lip Corner Puller",       "Visual",
+  "AU15",        "AU15 Lip Corner Depressor",    "Visual",
+  "AU17",        "AU17 Chin Raiser",             "Visual",
+  "AU20",        "AU20 Lip Stretcher",           "Visual",
+  "PoseX",       "Head Pose: Pitch",             "Visual",
+  "PoseY",       "Head Pose: Yaw",               "Visual",
+  "DiffX",       "Head Motion: Pitch",           "Visual",
+  "DiffY",       "Head Motion: Yaw",             "Visual"
+)
+features <- spec$var
+
+score_labels <- c(
+  caps_mnth_b = "B",
+  caps_mnth_c = "C",
+  caps_mnth_d = "D",
+  caps_mnth_e = "E",
+  caps_mnth_total = "Total"
+)
+
+# APA-style correlations: no leading zero, typographic minus
+fmt_r <- function(x) {
+  x <- round(x, 2) + 0  # + 0 turns -0 into 0
+  sub("^(-?)0\\.", "\\1.", sprintf("%.2f", x)) |> sub(pattern = "^-", replacement = "\u2212")
+}
+```
+
+## Symptom Severity in the PTSD Group
+
+The CAPS-5 rates each of the 20 DSM-5 symptoms from 0 (absent) to 4
+(extreme). Cluster scores are the sums of their items: B = intrusion (items
+1–5, range 0–20), C = avoidance (6–7, range 0–8), D = negative alterations in
+cognitions and mood (8–14, range 0–28), and E = alterations in arousal and
+reactivity (15–20, range 0–24). Total severity ranges from 0 to 80.
+
+```{r}
+caps |>
+  pivot_longer(all_of(scores), names_to = "score") |>
+  summarize(.by = score, M = mean(value), SD = sd(value), Min = min(value), Max = max(value)) |>
+  mutate(score = score_labels[score]) |>
+  gt(rowname_col = "score") |>
+  cols_label(M = md("*M*"), SD = md("*SD*")) |>
+  fmt_number(columns = c(M, SD), decimals = 2) |>
+  cols_align(align = "center", columns = -score)
+```
+
+Most item ratings fall at 2 or 3, and item 16 (reckless or self-destructive
+behavior) is nearly constant, so single items vary too little to relate to the
+features one at a time. The analyses below therefore use the cluster and
+total severity scores.
+
+```{r}
+caps |>
+  pivot_longer(all_of(item_vars), names_to = "item") |>
+  mutate(item = parse_number(item)) |>
+  count(item, value) |>
+  pivot_wider(names_from = value, values_from = n, values_fill = 0, names_sort = TRUE) |>
+  arrange(item) |>
+  gt(rowname_col = "item") |>
+  tab_stubhead(label = "CAPS-5 item") |>
+  tab_spanner(label = "Participants at each rating", columns = -item) |>
+  cols_align(align = "center", columns = -item)
+```
+
+## Correlations
+
+For each task, we computed Spearman partial correlations between each feature
+and each CAPS-5 score, controlling for the covariates of the main models (age,
+sex, and race). Feature, score, and age values were converted to ranks, and
+each pair of ranked variables was correlated with
+`correlation::cor_test(partial = TRUE)`, which removes the covariates from both
+variables and tests the result on *n* − 2 − 3 = 43 degrees of freedom. We also
+report zero-order Spearman correlations. To account for the number of
+correlations, *p* values were adjusted for the false discovery rate
+(Benjamini & Hochberg, 1995) within each task (135 correlations per task).
+
+```{r}
+covariates <- c("demo_age", "demo_sex", "demo_nonwhite")
+
+correlate_task <- function(d) {
+  # Spearman partial correlations: rank the variables, then let cor_test()
+  # partial out the covariates from each feature-score pair
+  ranked <- mutate(d, across(c(all_of(features), all_of(scores), demo_age), rank))
+
+  expand_grid(feature = features, score = scores) |>
+    mutate(
+      test = map2(feature, score, \(x, y) {
+        cor_test(ranked[c(x, y, covariates)], x, y, partial = TRUE) |>
+          as_tibble() |>
+          select(r, CI_low, CI_high, df_error, p)
+      }),
+      r_zero_order = map2_dbl(feature, score, \(x, y) cor(d[[x]], d[[y]], method = "spearman"))
+    ) |>
+    unnest(test) |>
+    mutate(p_fdr = p.adjust(p, method = "fdr"))
+}
+
+results <-
+  df |>
+  split(~task) |>
+  map(correlate_task) |>
+  list_rbind(names_to = "task") |>
+  mutate(significant = p_fdr < .05)
+
+survivors <- filter(results, significant)
+```
+
+After the false discovery rate correction, `r nrow(survivors)` of the
+`r nrow(results)` partial correlations had *p* < .05:
+`r str_flatten_comma(sprintf("%s during the %s task with CAPS-5 %s (r = %s)", spec$label[match(survivors$feature, spec$var)], survivors$task, score_labels[survivors$score], fmt_r(survivors$r)))`.
+Partial and zero-order correlations were similar: they correlated at
+`r fmt_r(cor(results$r, results$r_zero_order))` across the 270 pairs.
+
+## Heatmap
+
+Cells show partial Spearman correlations. Outlined cells with bold values have
+FDR-corrected *p* < .05.
+
+```{r}
+#| fig-width: 6.5
+#| fig-height: 7.5
+
+plot_data <-
+  results |>
+  left_join(spec, by = c("feature" = "var")) |>
+  mutate(
+    label = factor(label, levels = rev(spec$label)),
+    modality = factor(modality, levels = c("Verbal", "Vocal", "Visual")),
+    score = factor(score_labels[score], levels = score_labels),
+    task = factor(task, levels = c("Account", "Impact"), labels = c("Trauma Account", "Impact Statement"))
+  )
+
+cluster_plot <-
+  ggplot(plot_data, aes(x = score, y = label, fill = r)) +
+  geom_tile(color = "white", linewidth = 0.6) +
+  geom_tile(data = filter(plot_data, significant), fill = NA, color = "grey10", linewidth = 0.5) +
+  geom_text(aes(label = fmt_r(r), fontface = if_else(significant, "bold", "plain")), size = 2.2) +
+  scale_fill_gradient2(
+    low = "#1b64be", mid = "#efefef", high = "#b8292b",
+    limits = c(-.6, .6), breaks = seq(-.6, .6, .3), labels = fmt_r,
+    name = "Partial Spearman r",
+    guide = guide_colorbar(title.position = "top", title.hjust = 0.5)
+  ) +
+  facet_grid(modality ~ task, scales = "free_y", space = "free_y") +
+  labs(x = "CAPS-5 symptom cluster", y = NULL) +
+  theme_minimal(base_size = 8) +
+  theme(
+    panel.grid = element_blank(),
+    strip.text = element_text(size = 8, face = "bold"),
+    strip.text.y = element_text(angle = 0, hjust = 0),
+    legend.position = "bottom",
+    legend.key.width = unit(1.2, "cm"),
+    legend.key.height = unit(0.25, "cm")
+  )
+
+cluster_plot
+
+ggsave("symptom_clusters.pdf", cluster_plot, width = 6.5, height = 7.5, units = "in", device = cairo_pdf)
+ggsave("symptom_clusters.png", cluster_plot, width = 6.5, height = 7.5, units = "in", dpi = 600, device = ragg::agg_png, bg = "white")
+```
+
+B = intrusion; C = avoidance; D = negative alterations in cognitions and mood;
+E = alterations in arousal and reactivity; Total = total severity.
+
+## Tables
+
+Partial Spearman correlations with 95% confidence intervals. Bold values have
+FDR-corrected *p* < .05.
+
+```{r}
+task_table <- function(t) {
+  results |>
+    filter(task == t) |>
+    left_join(spec, by = c("feature" = "var")) |>
+    mutate(
+      cell = sprintf("%s [%s, %s]", fmt_r(r), fmt_r(CI_low), fmt_r(CI_high)),
+      cell = if_else(significant, paste0("**", cell, "**"), cell),
+      score = score_labels[score]
+    ) |>
+    select(modality, label, score, cell) |>
+    pivot_wider(names_from = score, values_from = cell) |>
+    gt(groupname_col = "modality", rowname_col = "label") |>
+    fmt_markdown(columns = -c(modality, label)) |>
+    cols_align(align = "center", columns = -label) |>
+    tab_header(title = if_else(t == "Account", "Trauma Account", "Impact Statement"))
+}
+
+task_table("Account")
+task_table("Impact")
+```
+
+## Download
+
+All correlations are in
+[symptom_correlations.csv](symptom_correlations.csv): the partial correlation
+with its 95% confidence interval, degrees of freedom, and uncorrected and
+FDR-corrected *p* values, and the
+zero-order correlation.
+
+```{r}
+results |>
+  mutate(score = score_labels[score], n = 48, across(where(is.double), \(x) signif(x, 4))) |>
+  select(task, feature, caps_score = score, n, r_partial = r, ci_low = CI_low, ci_high = CI_high, df = df_error, p, p_fdr, r_zero_order) |>
+  write_csv("symptom_correlations.csv")
+```
+
+## Reference
+
+Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A
+practical and powerful approach to multiple testing. *Journal of the Royal
+Statistical Society: Series B (Methodological), 57*(1), 289–300.
+https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
