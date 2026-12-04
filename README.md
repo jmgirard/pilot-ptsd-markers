@@ -1,6 +1,6 @@
 # PTSD Behavioral Markers: Supplemental Materials
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23266798.svg)](https://doi.org/10.5281/zenodo.23266798)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23224842.svg)](https://doi.org/10.5281/zenodo.23224842)
 
 Supplemental data, analysis reports, and source code for:
 
@@ -87,9 +87,8 @@ records.
 
 ## Citation
 
-Please cite the article above. The version of these materials cited in the
-article is archived on Zenodo as **v1.1.0**
-([doi:10.5281/zenodo.23266798](https://doi.org/10.5281/zenodo.23266798)); the
-concept DOI [10.5281/zenodo.23224842](https://doi.org/10.5281/zenodo.23224842)
+Please cite the article above. These materials are archived on Zenodo under
+the concept DOI
+[10.5281/zenodo.23224842](https://doi.org/10.5281/zenodo.23224842), which
 always resolves to the latest archived version. See also
 [CITATION.cff](CITATION.cff).

@@ -12,12 +12,13 @@ A preprint of the article is available on
 
 ## Archived Version
 
-Frozen, citable copies of these materials are archived on Zenodo. The version
-cited in the article is **v1.1.0**
-([doi:10.5281/zenodo.23266798](https://doi.org/10.5281/zenodo.23266798)), which updates the figures
-archived in v1.0.0; the analyses and results are unchanged.
+Frozen, citable copies of these materials are archived on Zenodo under the
+concept DOI
+[doi:10.5281/zenodo.23224842](https://doi.org/10.5281/zenodo.23224842), which
+always resolves to the latest archived version. Earlier versions remain
+available from the same record.
 
-[![](https://zenodo.org/badge/DOI/10.5281/zenodo.23266798.svg){fig-alt="DOI badge for version 1.1.0"}](https://doi.org/10.5281/zenodo.23266798)
+[![](https://zenodo.org/badge/DOI/10.5281/zenodo.23224842.svg){fig-alt="DOI badge for the archived supplemental materials"}](https://doi.org/10.5281/zenodo.23224842)
 
 ## Supplemental Tables
 
@@ -56,9 +57,9 @@ describes every column.
 | `vocal.csv` | Prosodic and voice quality features | 37&nbsp;KB | [<i class="bi bi-download"></i>](data/vocal.csv){.btn .btn-primary .btn-sm download="vocal.csv" aria-label="Download vocal.csv" title="Download vocal.csv"} |
 | `visual.csv` | Facial action unit intensities and head pose and motion | 39&nbsp;KB | [<i class="bi bi-download"></i>](data/visual.csv){.btn .btn-primary .btn-sm download="visual.csv" aria-label="Download visual.csv" title="Download visual.csv"} |
 
-The complete v1.1.0 archive (data, code, and reports) can also be downloaded
-as a single file from Zenodo:
-[<i class="bi bi-download"></i> Download all (ZIP, 5.9&nbsp;MB)](https://zenodo.org/records/23266798/files/jmgirard/pilot-ptsd-markers-v1.1.0.zip?download=1){.btn .btn-outline-primary .btn-sm}
+The complete archive (data, code, and reports) can also be downloaded as a
+single file from the latest version on Zenodo:
+[<i class="bi bi-box-arrow-up-right"></i> Download all from Zenodo](https://doi.org/10.5281/zenodo.23224842){.btn .btn-outline-primary .btn-sm}
 
 These files, together with the analysis source code, are sufficient to
 reproduce every model, table, and figure in the verbal, vocal, and visual
