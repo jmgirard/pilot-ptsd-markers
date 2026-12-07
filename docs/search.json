@@ -179,21 +179,21 @@
     "href": "index.html#methods",
     "title": "Supplemental Materials",
     "section": "Methods",
-    "text": "Methods\n\n\n\nPage\nDescription\n\n\n\n\nInterview Protocol\nThe setting and equipment check used before recording, the verbatim instructions for the trauma account and impact statement tasks, and the standardized interviewer prompts\n\n\nModel Specification\nEquations, priors, and sampling settings for the Bayesian mixed models of all 27 behavioral features"
+    "text": "Methods\n\n\n\n\n\n\n\nPage\nDescription\n\n\n\n\nInterview Protocol\nThe setting and equipment check used before recording, the verbatim instructions for the trauma account and impact statement tasks, and the standardized interviewer prompts\n\n\nModel Specification\nEquations, priors, and sampling settings for the Bayesian mixed models of all 27 behavioral features"
   },
   {
     "objectID": "index.html#supplemental-tables",
     "href": "index.html#supplemental-tables",
     "title": "Supplemental Materials",
     "section": "Supplemental Tables",
-    "text": "Supplemental Tables\n\n\n\nReport\nDescription\n\n\n\n\nSample Demographics\nDemographic and clinical characteristics by group, with group comparisons (Table 1)\n\n\nBehavioral Feature Descriptives\nMeans and standard deviations of all 27 behavioral features by group and task (Table S1)"
+    "text": "Supplemental Tables\n\n\n\n\n\n\n\nReport\nDescription\n\n\n\n\nSample Demographics\nDemographic and clinical characteristics by group, with group comparisons (Table 1)\n\n\nBehavioral Feature Descriptives\nMeans and standard deviations of all 27 behavioral features by group and task (Table S1)"
   },
   {
     "objectID": "index.html#analysis-reports",
     "href": "index.html#analysis-reports",
     "title": "Supplemental Materials",
     "section": "Analysis Reports",
-    "text": "Analysis Reports\nEach report is a rendered Quarto document containing the complete analysis code and output: model specifications and priors, full parameter tables, the group and interaction effects reported in the article, figures, and posterior predictive checks. The corresponding source files (.qmd) are available in the analyses folder.\n\n\n\nReport\nDescription\n\n\n\n\nVerbal Feature Analyses\nBayesian mixed models for word count, seven LIWC-22 categories, and LLM-rated sentiment (Table 2, Figure 1)\n\n\nVocal Feature Analyses\nBayesian mixed models for nine prosodic and voice quality features (Table 3, Figure 2)\n\n\nVisual Feature Analyses\nBayesian mixed models for five facial action units and four head pose and motion features (Table 4, Figure 3)\n\n\nSymptom Severity and Behavioral Features\nWithin the PTSD group, partial correlations between CAPS-5 symptom cluster and total severity scores and every behavioral feature, by task"
+    "text": "Analysis Reports\nEach report is a rendered Quarto document containing the complete analysis code and output: model specifications and priors, full parameter tables, the group and interaction effects reported in the article, figures, and posterior predictive checks. The corresponding source files (.qmd) are available in the analyses folder.\n\n\n\n\n\n\n\nReport\nDescription\n\n\n\n\nVerbal Feature Analyses\nBayesian mixed models for word count, seven LIWC-22 categories, and LLM-rated sentiment (Table 2, Figure 1)\n\n\nVocal Feature Analyses\nBayesian mixed models for nine prosodic and voice quality features (Table 3, Figure 2)\n\n\nVisual Feature Analyses\nBayesian mixed models for five facial action units and four head pose and motion features (Table 4, Figure 3)\n\n\nSymptom Severity and Behavioral Features\nWithin the PTSD group, partial correlations between CAPS-5 symptom cluster and total severity scores and every behavioral feature, by task"
   },
   {
     "objectID": "index.html#data-availability",
