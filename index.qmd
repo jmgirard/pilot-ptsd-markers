@@ -18,6 +18,13 @@ versions remain available from the same record.
 
 {{< supplement-doi >}} {{< supplement-download >}}
 
+## Methods
+
+| Page | Description |
+|---|---|
+| [Interview Protocol](analyses/interview_protocol.qmd) | The setting and equipment check used before recording, the verbatim instructions for the trauma account and impact statement tasks, and the standardized interviewer prompts |
+| [Model Specification](analyses/model_specification.qmd) | Equations, priors, and sampling settings for the Bayesian mixed models of all 27 behavioral features |
+
 ## Supplemental Tables
 
 | Report | Description |

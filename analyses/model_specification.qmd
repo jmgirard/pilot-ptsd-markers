@@ -1,0 +1,245 @@
+---
+title: "Model Specification"
+subtitle: "Equations, Priors, and Sampling for the 27 Feature Models"
+author: "Jeffrey Girard"
+date: "2026-12-07"
+format:
+  html:
+    toc: true
+---
+
+Each of the 27 behavioral features was analyzed with its own Bayesian
+generalized linear mixed model, fit with brms (or ordbetareg, which builds
+on brms). All 27 models use the same linear predictor and participant random
+intercept. They differ in the likelihood, which was chosen to match the
+distribution of each feature. The code that fits the models is in the
+[verbal](verbal_analyses.qmd), [vocal](vocal_analyses.qmd), and
+[visual](visual_analyses.qmd) analysis reports.
+
+## Linear Predictor
+
+For participant $i$ ($i = 1, \dots, 92$) in task $j$ ($j = 1, 2$), every
+model has the linear predictor
+
+$$
+\begin{aligned}
+\eta_{ij} &= \beta_0 + \beta_1 \text{Task}_{ij} + \beta_2 \text{PTSD}_i + \beta_3 \left(\text{Task}_{ij} \times \text{PTSD}_i\right) \\
+&\quad + \beta_4 \text{Age}_i + \beta_5 \text{Female}_i + \beta_6 \text{Nonwhite}_i + u_i \\
+u_i &\sim \operatorname{Normal}(0, \tau)
+\end{aligned}
+$$
+
+where $u_i$ is the random intercept for participant $i$ and $\tau$ is its
+standard deviation. The two-level predictors are effect-coded:
+
+| Predictor | $-0.5$ | $+0.5$ |
+|---|---|---|
+| $\text{Task}_{ij}$ | Trauma account | Impact statement |
+| $\text{PTSD}_i$ | Control | PTSD |
+| $\text{Female}_i$ | Male | Female |
+| $\text{Nonwhite}_i$ | White | Race other than White |
+
+$\text{Age}_i$ is age in years. Under this coding, $\beta_2$ is the PTSD
+minus control difference averaged across tasks, $\beta_1$ is the impact
+statement minus trauma account difference averaged across groups, and
+$\beta_3$ is the difference between the group differences in the two tasks.
+All effects are on the scale of the link function of each model.
+
+## Shared Priors
+
+Except where noted below, every model uses these priors:
+
+$$
+\begin{aligned}
+\beta_k &\sim \operatorname{Normal}(0, 1), \quad k = 1, \dots, 6 \\
+\beta_0^{c} &\sim \operatorname{Student-t}(3, m, s) \\
+\tau &\sim \operatorname{Student-t}^{+}(3, 0, s)
+\end{aligned}
+$$
+
+$\operatorname{Student-t}(\nu, \mu, \sigma)$ has $\nu$ degrees of freedom,
+location $\mu$, and scale $\sigma$, and $\operatorname{Student-t}^{+}$ is
+the same distribution truncated at zero (half Student-t). Following brms,
+the intercept prior is placed on $\beta_0^{c}$, the intercept when every
+predictor is centered at its sample mean; $\beta_0$ is recovered from it
+after sampling. The location $m$ and scale $s$ are the brms defaults, which
+depend on the data: $m$ is the median of the outcome on the link scale, and
+$s$ is 2.5 or, if larger, the median absolute deviation of the outcome on
+the link scale. [Data-Dependent Hyperparameters](#data-dependent-hyperparameters)
+gives the values for each model.
+
+The sentiment model is the one exception to the $\operatorname{Normal}(0, 1)$
+prior. Its task and group effects were about 2 to 2.5 on the logit scale,
+which a standard normal prior would shrink, so it uses
+$\beta_k \sim \operatorname{Normal}(0, 2.5)$.
+
+## Likelihoods
+
+Below, $y_{ij}$ is the feature for participant $i$ in task $j$, and
+$\operatorname{logit}^{-1}(x) = 1 / (1 + e^{-x})$.
+
+### Gaussian
+
+Cepstral peak prominence (`CPPS`), H1–H2 (`H1H2`), and mean head pose
+(`PoseX`, `PoseY`):
+
+$$
+\begin{aligned}
+y_{ij} &\sim \operatorname{Normal}(\eta_{ij}, \sigma) \\
+\sigma &\sim \operatorname{Student-t}^{+}(3, 0, s)
+\end{aligned}
+$$
+
+### Lognormal
+
+Loudness and pitch variability (`SD_Loudness`, `SD_Pitch`), pseudo-syllable
+rate (`PSR`), and the means and standard deviations of voiced and unvoiced
+segment lengths (`M_Voiced`, `M_Unvoiced`, `SD_Voiced`, `SD_Unvoiced`):
+
+$$
+\begin{aligned}
+y_{ij} &\sim \operatorname{Lognormal}(\eta_{ij}, \sigma) \\
+\sigma &\sim \operatorname{Student-t}^{+}(3, 0, 2.5)
+\end{aligned}
+$$
+
+Here $\eta_{ij}$ and $\sigma$ are the mean and standard deviation of
+$\log y_{ij}$.
+
+### Inverse Gaussian
+
+Head motion (`DiffX`, `DiffY`):
+
+$$
+\begin{aligned}
+y_{ij} &\sim \operatorname{InverseGaussian}(\mu_{ij}, \lambda) \\
+\log \mu_{ij} &= \eta_{ij} \\
+\lambda &\sim \operatorname{Gamma}(0.01, 0.01)
+\end{aligned}
+$$
+
+where $\mu_{ij}$ is the mean and $\lambda$ is the shape. The gamma
+distribution is parameterized by shape and rate.
+
+### Negative Binomial
+
+Word count (`WC`):
+
+$$
+\begin{aligned}
+y_{ij} &\sim \operatorname{NegativeBinomial}(\mu_{ij}, \phi) \\
+\log \mu_{ij} &= \eta_{ij} \\
+\phi &\sim \operatorname{InverseGamma}(0.4, 0.3)
+\end{aligned}
+$$
+
+where $\mu_{ij}$ is the mean and $\phi$ is the shape, so the variance is
+$\mu_{ij} + \mu_{ij}^2 / \phi$. The inverse gamma distribution is
+parameterized by shape and scale.
+
+### Cumulative Logit
+
+Sentiment (`sentiment`), rated from 1 (very negative) to 7 (very positive).
+No transcript was rated 7, so the model has $K = 6$ observed categories and
+five thresholds $\kappa_1 < \dots < \kappa_5$:
+
+$$
+\begin{aligned}
+y_{ij} &\sim \operatorname{Cumulative}(\eta_{ij}, \kappa_1, \dots, \kappa_5) \\
+\Pr(y_{ij} \le k) &= \operatorname{logit}^{-1}(\kappa_k - \eta_{ij}), \quad k = 1, \dots, 5 \\
+\kappa_k &\sim \operatorname{Student-t}(3, 0, 2.5)
+\end{aligned}
+$$
+
+The thresholds take the place of $\beta_0$ in this model, so there is no
+separate intercept, and the discrimination parameter is fixed at 1.
+
+### Ordered Beta
+
+The LIWC-22 categories (`i`, `we`, `emo_neg`, `emo_pos`, `allnone`,
+`cogproc`, `Perception`), divided by 100, and the action unit intensities
+(`AU04`, `AU12`, `AU15`, `AU17`, `AU20`), divided by 5. These proportions
+lie in $[0, 1]$ and can equal 0 or 1 exactly. The ordered beta model
+(Kubinec, 2023) treats 0, values between 0 and 1, and 1 as ordered outcomes
+with cutpoints $\kappa_1 < \kappa_2$, and models values between 0 and 1 with
+a beta distribution:
+
+$$
+\begin{aligned}
+y_{ij} &\sim \operatorname{OrderedBeta}(\mu_{ij}, \phi, \kappa_1, \kappa_2) \\
+\mu_{ij} &= \operatorname{logit}^{-1}(\eta_{ij}) \\
+\Pr(y_{ij} = 0) &= 1 - \operatorname{logit}^{-1}(\eta_{ij} - \kappa_1) \\
+\Pr(y_{ij} = 1) &= \operatorname{logit}^{-1}(\eta_{ij} - \kappa_2) \\
+p(y_{ij} \mid 0 < y_{ij} < 1) &= \left[\operatorname{logit}^{-1}(\eta_{ij} - \kappa_1) - \operatorname{logit}^{-1}(\eta_{ij} - \kappa_2)\right] \\
+&\quad \times \operatorname{Beta}\left(y_{ij} \mid \mu_{ij}\phi, (1 - \mu_{ij})\phi\right) \\
+\phi &\sim \operatorname{Exponential}(0.1) \\
+(\kappa_1, \kappa_2) &\sim \operatorname{InducedDirichlet}(1, 1, 1)
+\end{aligned}
+$$
+
+The exponential distribution is parameterized by rate. The induced
+Dirichlet prior places a uniform $\operatorname{Dirichlet}(1, 1, 1)$
+distribution on the probabilities of the three outcome types (0, between 0
+and 1, and 1) at $\eta_{ij} = 0$. These are the ordbetareg defaults, and
+the regression coefficients use the shared $\operatorname{Normal}(0, 1)$
+prior.
+
+## Data-Dependent Hyperparameters
+
+The intercept and residual priors that brms sets from the data, as stored
+in the fitted models. Both priors are Student-t with 3 degrees of freedom.
+
+| Feature | Likelihood | Intercept prior | Residual prior |
+|---|---|---|---|
+| `WC` | Negative binomial | $\operatorname{Student-t}(3, 7.3, 2.5)$ | $\phi \sim \operatorname{InverseGamma}(0.4, 0.3)$ |
+| `i` | Ordered beta | $\operatorname{Student-t}(3, 0.1, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `we` | Ordered beta | $\operatorname{Student-t}(3, 0, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `emo_neg` | Ordered beta | $\operatorname{Student-t}(3, 0, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `emo_pos` | Ordered beta | $\operatorname{Student-t}(3, 0, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `allnone` | Ordered beta | $\operatorname{Student-t}(3, 0, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `cogproc` | Ordered beta | $\operatorname{Student-t}(3, 0.2, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `Perception` | Ordered beta | $\operatorname{Student-t}(3, 0.1, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `sentiment` | Cumulative logit | $\kappa_k \sim \operatorname{Student-t}(3, 0, 2.5)$ | None |
+| `SD_Loudness` | Lognormal | $\operatorname{Student-t}(3, 0.1, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `SD_Pitch` | Lognormal | $\operatorname{Student-t}(3, 3.7, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `PSR` | Lognormal | $\operatorname{Student-t}(3, 0.4, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `M_Voiced` | Lognormal | $\operatorname{Student-t}(3, -1, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `M_Unvoiced` | Lognormal | $\operatorname{Student-t}(3, -0.8, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `SD_Voiced` | Lognormal | $\operatorname{Student-t}(3, -1.1, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `SD_Unvoiced` | Lognormal | $\operatorname{Student-t}(3, -0.8, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `CPPS` | Gaussian | $\operatorname{Student-t}(3, 9.7, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `H1H2` | Gaussian | $\operatorname{Student-t}(3, -1, 3.9)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 3.9)$ |
+| `AU04` | Ordered beta | $\operatorname{Student-t}(3, 0.1, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `AU12` | Ordered beta | $\operatorname{Student-t}(3, 0, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `AU15` | Ordered beta | $\operatorname{Student-t}(3, 0.1, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `AU17` | Ordered beta | $\operatorname{Student-t}(3, 0, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `AU20` | Ordered beta | $\operatorname{Student-t}(3, 0.1, 2.5)$ | $\phi \sim \operatorname{Exponential}(0.1)$ |
+| `PoseX` | Gaussian | $\operatorname{Student-t}(3, 0, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `PoseY` | Gaussian | $\operatorname{Student-t}(3, 0, 2.5)$ | $\sigma \sim \operatorname{Student-t}^{+}(3, 0, 2.5)$ |
+| `DiffX` | Inverse Gaussian | $\operatorname{Student-t}(3, -3.5, 2.5)$ | $\lambda \sim \operatorname{Gamma}(0.01, 0.01)$ |
+| `DiffY` | Inverse Gaussian | $\operatorname{Student-t}(3, -3.5, 2.5)$ | $\lambda \sim \operatorname{Gamma}(0.01, 0.01)$ |
+
+The random intercept prior $\tau \sim \operatorname{Student-t}^{+}(3, 0, s)$
+uses the same scale $s$ as the intercept prior: 3.9 for `H1H2` and 2.5 for
+every other model.
+
+## Sampling
+
+Every model was sampled with the No-U-Turn Sampler in Stan, through the
+cmdstanr backend, using 4 chains, a seed of 2026, a target acceptance rate
+(`adapt_delta`) of 0.95, and a maximum tree depth of 12. Each chain ran
+2,000 warmup iterations followed by 2,000 sampling iterations, for 8,000
+posterior draws per model. Two kinds of models needed adjustments:
+
+- The `we` model had divergent transitions at a target acceptance rate of
+  0.95, so it used 0.99.
+- In six models with a large share of between-person variance (`CPPS`,
+  `H1H2`, `M_Voiced`, `SD_Voiced`, `PoseX`, and `AU15`), the group
+  coefficient mixed slowly, so each chain ran 6,000 sampling iterations
+  after the 2,000 warmup iterations, for 24,000 posterior draws per model.
+
+## Reference
+
+Kubinec, R. (2023). Ordered beta regression: A parsimonious, well-fitting
+model for continuous data with lower and upper bounds. *Political
+Analysis*, *31*(4), 519–536. <https://doi.org/10.1017/pan.2022.20>

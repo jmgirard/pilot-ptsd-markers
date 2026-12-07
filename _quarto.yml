@@ -34,6 +34,12 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - text: Methods
+        menu:
+          - href: analyses/interview_protocol.qmd
+            text: Interview Protocol
+          - href: analyses/model_specification.qmd
+            text: Model Specification
       - text: Tables
         menu:
           - href: analyses/demographics.qmd
