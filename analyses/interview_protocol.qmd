@@ -1,0 +1,332 @@
+---
+title: "Interview Protocol"
+subtitle: "Setup Check, Task Instructions, and Interviewer Prompts"
+author: "Joel Sprunger"
+date: "2026-12-07"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+---
+
+Interviews were conducted over Zoom by master's- or doctoral-level research
+staff who followed a standardized script. This page reproduces the parts of
+that script described in the Procedure section of the article:
+
+1. The [technical optimization protocol](#technical-optimization-protocol)
+   used to check the participant's setting and equipment before recording
+2. The verbatim [instructions for the two behavioral tasks](#task-instructions)
+3. The standardized [interviewer prompts](#interviewer-prompts) used during
+   the tasks
+
+The script for these parts was the same for the PTSD and control groups.
+Text in quotation marks was read aloud. Text in brackets describes when to
+use it. Steps that concern only the study's record keeping, scheduling, and
+compensation are omitted. So are the parts of the interview that are not
+described here, such as the questionnaire review and the clinical interviews.
+
+## Technical Optimization Protocol
+
+Before recording, the interviewer checked the participant's setting and
+equipment and helped them adjust it to get the best possible audio and
+video.
+
+### Setting Check
+
+- "Are you participating in a place that will be quiet, with minimal
+  distractions, for the next several hours?"
+  - [No] "Is it possible for you to get to a place that is quiet, with
+    minimal distractions, for the next several hours?"
+- "Are you participating in a place that is private and you can talk at a
+  normal volume about your experiences without others overhearing?"
+  - [No] "Is it possible for you to get to a private place where you can
+    talk at a normal volume about your experiences without others
+    overhearing?"
+
+If the participant could move to a suitable place, the interviewer helped
+them move there or rescheduled the interview. If not, the interview was not
+completed.
+
+### Equipment Check
+
+"I'm going to ask you questions about the technology you're using and may
+ask you to adjust some things, just so that we get the best video and audio
+possible during this appointment."
+
+**Internet connection**
+
+- "What are you using to access the Internet for this call? Cellular,
+  wi-fi, or hard-wired connection?"
+  - [Cellular with an unlimited data plan, a reliable connection, and a good
+    image, and no other way to participate in a quiet, private place]
+    "Just to confirm, you have an unlimited data plan, your connection is
+    reliable, and it is not possible to switch to wi-fi?"
+  - [Cellular without an unlimited data plan, or with an unreliable
+    connection or a poor image] "We need a reliable connection and it will
+    require a lot of data to have a video call for several hours. Is there
+    any way to access a reliable wi-fi or a hard-wired connection in a
+    private place with minimal distractions for this interview?" If so, the
+    participant switched connections or the interview was rescheduled. If
+    not, the interview was not completed.
+
+**Device and camera**
+
+- "What type of device are you using for the call today? Desktop, laptop,
+  tablet, or phone?"
+- "What type of camera are you using?"
+  - [If image quality is poor] "I am having some trouble getting a clear
+    image from you. Would you be able to access a device with a better
+    webcam?"
+    - [Yes] The interviewer helped the participant rejoin the call with the
+      better camera, adjust their lighting and setting with the
+      [video recording guide](#audio-and-video-quality), or both.
+    - [No] "The main study analyses require us to have a clear webcam
+      image. Let's see if we can improve the quality by making adjustments
+      to your lighting or how you are situated."
+    - [Still unable to get a workable image] "I'm afraid that we are not
+      getting the image quality that we need to make it work today. Would
+      you be able to access a better webcam at another time?" If so, the
+      interview was rescheduled. If not, it was not completed.
+
+**Microphone and speakers**
+
+- "What type of microphone are you using?"
+- "What type of speakers or headset are you using?"
+  - [Speakers] "Do you have access to headphones or a headset?"
+    - [Yes] "Let's try using those to limit the amount of feedback we get on
+      the call."
+    - [No] "Okay. We may have to adjust your volume at some point if we get
+      a lot of feedback on the call."
+
+**Stand**
+
+- "Are you using a stand for your device or holding it?"
+  - [Holding] "Do you have access to a stand?"
+    - [Yes] "Good! Let's get that set up so that we have a stable picture
+      for the call."
+    - [No] "Okay. Can we try some things to see if we can make a stand or
+      prop the phone up against something so that we can get a stable
+      picture and your arm won't get tired?" The interviewer then helped
+      the participant make a stand or prop up the device so that they were
+      framed well.
+
+### Audio and Video Quality
+
+Before recording, the interviewer looked for the following problems and
+worked with the participant to fix them. This section gives the text of the
+study's video recording guide, without its example photographs.
+
+#### Framing
+
+*Framing refers to the placement of the face within the camera frame.*
+Proper framing ensures that the camera captures a good view of the entire
+face, even during the normal head movements and gestures of face-to-face
+conversation. If parts of the face fall outside of the frame or are too
+small, facial behavior is very difficult to measure.
+
+| Issues to avoid | How to fix |
+|---|---|
+| The face is not in the center of the frame | Center the face in the frame by moving the camera, the chair, or both |
+| Parts of the face are outside of the frame (clipping) | Move the camera or chair toward or away from the participant |
+| The face is too large or small within the frame | Have the face (from chin to hairline) take up ⅔ to ¾ of the frame's height |
+
+#### Recording Angle
+
+*Recording angle refers to the angle of the camera relative to the face.*
+A proper recording angle ensures that the entire face is seen as it would
+be during a normal face-to-face conversation (i.e., close to frontally).
+Abnormal recording angles can change the way a face is perceived and make
+facial behaviors harder to measure.
+
+| Issues to avoid | How to fix |
+|---|---|
+| Looking up or down at the face from a steep angle | Move or tilt the camera up or down |
+| Seeing only one side of the face (side view) | Move or tilt the camera left or right |
+
+#### Lighting
+
+*Lighting refers to the placement, intensity, and color of light sources
+relative to the face.* Proper lighting ensures that all parts of the face
+are equally visible and that lights, shadows, and reflections do not
+distract from or obscure parts of the face. Because face-processing
+algorithms often rely heavily on contrast to detect facial features, good
+lighting is essential.
+
+Issues to avoid:
+
+- Dark shadows on the face
+- A face that is too bright or washed out
+- A strong light source (lamp or window) in the frame
+- Autofocus changing because of variable light sources
+- Bright reflections of lights in eyeglasses
+
+How to fix:
+
+- Adjust window blinds
+- Move or turn off lamps
+- Move the camera or chair relative to light sources
+- Use steady and balanced light sources
+- If possible, use two out-of-frame light sources, one on the left and one
+  on the right
+- Move to a different location, if that helps
+
+#### Motion and Posture
+
+| Issues to avoid | How to fix |
+|---|---|
+| Motion of the face from chair movement | Use a stable chair and avoid swiveling or rocking it |
+| Motion of the face from camera movement | Make sure the camera is stable, using a stand or tripod |
+| Motion of the face from large posture changes (e.g., walking, lying down, leaning) | Adopt and maintain a sitting position |
+
+#### Unwanted Noise
+
+Issues to avoid:
+
+- Steady or intermittent background noise (e.g., air conditioner, fans, TV,
+  roommates)
+- Echoing noise from the microphone picking up sound from the speakers
+
+How to fix:
+
+- Find a quiet, sound-insulated room
+- Pick a quiet time to schedule the interview
+- Turn off, adjust, or move loud devices
+- Use headphones to keep audio away from the microphone
+
+#### Microphone Issues
+
+Issue to avoid: speech volume is too loud, too quiet, or not audible at
+all.
+
+How to fix:
+
+- The microphone should usually be close to and pointed at the mouth
+- Make sure the computer and Zoom are using the correct microphone
+- Microphone volume (gain) can often be adjusted on the computer or device
+
+#### Connection Issues
+
+Issues to avoid:
+
+- Choppy, delayed, frozen, or inconsistent audio and video
+- Disconnection from the call
+
+How to fix:
+
+- Use a wired, wi-fi, or hotspot connection instead of a mobile connection
+- Close other programs or apps that may be using the internet connection
+
+## Task Instructions
+
+Before the tasks, the interviewer confirmed the participant's worst
+traumatic event from their responses to the Life Events Checklist. This
+event was the index trauma for both tasks. Participants completed the
+trauma account first and the impact statement second, and they rated their
+peak distress after each.
+
+### Trauma Account
+
+"In this study, we ask participants to talk about their trauma for ten
+minutes, but we have plenty of time so please talk for as long as you need.
+We want to understand what happened and how you experienced it. So, things
+like how you felt physically, emotionally, and what was going through your
+mind. If you find that you have finished before the ten minutes is up,
+please think back and include any details that you may have left out."
+
+[Answer any questions or repeat as necessary]
+
+"Just to confirm, you said [worst event from the Life Events Checklist] was
+the worst trauma you've experienced or has been bothering you the most. I
+know this may be difficult to talk about, but for this next part I would
+like for you to tell me what happened. It is best to start a little bit
+before the trauma occurred, so you may want to start at least several
+minutes before the situation got bad or frightening. Then, please describe
+what happened up until the point at which the immediate danger was over,
+using as much detail as you can provide. Please try not to stop in the
+middle or purposely leave details out."
+
+"I'll be quiet and give you space to talk about it as you are comfortable.
+If you need a break or some other support afterwards, I will be here to
+help. Please look at the camera, speak clearly, and begin when you are
+ready."
+
+[When finished] "You did a great job getting through that. I know that it
+is hard to think about trauma, let alone talk about it. Yet, you made it
+through. And, by talking about it, you've taken an important step toward
+recovery."
+
+"Using a scale from zero to one hundred, where zero is the most relaxed you
+have ever been and one hundred is the most distressed you have ever been,
+how high on that scale did you get when you were talking about the event?"
+
+### Impact Statement
+
+"For this next part, I would like to hear your thoughts about two things.
+First, why do you think that this event(s) happened? Second, how has this
+event affected your beliefs about yourself, others, and the world in how
+you think about safety, trust, power, control, esteem, and intimacy. Would
+it be helpful to hear those questions repeated? [Repeat as needed.] If you
+need help remembering later, you can just let me know."
+
+"As before, we ask people to talk for about ten minutes. If you find that
+you finish before the ten minutes is up, please think some more about it
+and share your thoughts."
+
+"I'll be quiet and give you space to respond to these questions as you're
+comfortable. Please begin when you are ready."
+
+[When finished] "Thank you for thinking through those things. Again, it can
+be hard to think about trauma's effects on our lives but you did a good job
+getting through it."
+
+"Using that same zero to one hundred scale from before, how high on that
+scale did you get when you were talking about how that event has affected
+you?"
+
+## Interviewer Prompts
+
+### Interviewer Conduct
+
+Interviewers noted the start time of each task to measure 10 minutes. The
+script gave them this guidance:
+
+> Try your best to remain kind and neutral as they recount the event. We
+> want to limit our non-verbals so that we are not accidentally encouraging
+> or discouraging certain responses. Be attentive and empathic but do not
+> offer any speech unless the participant really forces it (e.g., look at
+> them and nod along, maybe furrow brows or frown the mouth when negative
+> things come up, but try not to make much noise or react strongly).
+
+### Trauma Account Prompts
+
+- [If they look away from the camera for more than 10 seconds] "You are
+  doing great. Please look at the camera for this part."
+- [If they stray from the prompt significantly, for backstory or
+  tangentially] "If it's okay, I'm going to jump in really quick. Thank you
+  for sharing that information with me. For this part, we are focusing on
+  what happened during that worst event we talked about. For this part,
+  please be sure to start a few minutes before the situation got bad or
+  frightening, and describe what happened using as much detail as you can
+  provide about how you felt physically and emotionally and what was going
+  through your mind as it was all happening."
+- [If they finish before the ten minutes] "You did a great job telling me
+  what happened. We still have time, so please think back and include any
+  details that you may have left out."
+- [If they say they don't know what to talk about] "We are interested in
+  what happened and what you were thinking and feeling at the time." Then
+  give them some silence and noncommittal nonverbal cues, and wait.
+- [If they refuse to go on or explicitly ask to stop] "Okay, thank you for
+  letting me know. We will 'pause' the 10 minutes for now." Then talk with
+  them about what they are feeling and see whether they can return to the
+  task and finish it. If not, move on.
+
+### Impact Statement Prompts
+
+- [If they begin to share their account] "For this part, I would like you
+  to tell me why you think that traumatic event occurred? What caused it?"
+- [If they give limited explanation for cause] "Can you tell me more about
+  your thoughts on what caused the event?"
+- [If they provide limited information about the self/other/world beliefs]
+  "How has this event changed the way you see yourself? Others? The world?"
+- [If they have not touched on themes] "How has this event changed the way
+  you think about safety? Trust? Power? Control? Esteem? Intimacy? How so?"
