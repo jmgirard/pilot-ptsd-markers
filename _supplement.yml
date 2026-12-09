@@ -7,7 +7,7 @@
 # licenses, authors, and DOIs in this file.
 supplement:
   paper-title: "A Pilot Study of Visual, Vocal, and Verbal Markers of PTSD"
-  citation: "Yang, Y., Jun, D., Welch, B. M., Sylvia, A., Sprunger, J. G., & Girard, J. M. (2026). *A pilot study of visual, vocal, and verbal markers of PTSD* [Manuscript submitted for publication]. Department of Psychology, University of Kansas."
+  citation: "Yang, Y., Jun, D., Welch, B. M., Sylvia, A., Sprunger, J. G., & Girard, J. M. (in press). A pilot study of visual, vocal, and verbal markers of PTSD. *Journal of Psychopathology and Clinical Science*."
   # The version of this site, as three whole numbers such as "1.0.0".
   # supplement::release_supplement() raises it for each release. Leave it
   # "" until the first release.

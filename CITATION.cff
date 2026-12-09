@@ -52,8 +52,10 @@ keywords:
   - speech
   - facial expression
 preferred-citation:
-  type: unpublished
+  type: article
+  status: in-press
   title: "A Pilot Study of Visual, Vocal, and Verbal Markers of PTSD"
+  journal: "Journal of Psychopathology and Clinical Science"
   authors:
     - family-names: Yang
       given-names: Yuanyuan
@@ -73,4 +75,3 @@ preferred-citation:
       given-names: Jeffrey M.
       orcid: "https://orcid.org/0000-0002-7359-3746"
   year: 2026
-  notes: "Manuscript submitted for publication"
