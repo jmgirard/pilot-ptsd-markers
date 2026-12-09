@@ -4,7 +4,7 @@
 
 Supplemental data, analysis reports, and source code for:
 
-> Yang, Y., Jun, D., Welch, B. M., Sylvia, A., Sprunger, J. G., & Girard, J. M. (2026). *A pilot study of visual, vocal, and verbal markers of PTSD* [Manuscript submitted for publication]. Department of Psychology, University of Kansas.
+> Yang, Y., Jun, D., Welch, B. M., Sylvia, A., Sprunger, J. G., & Girard, J. M. (in press). A pilot study of visual, vocal, and verbal markers of PTSD. *Journal of Psychopathology and Clinical Science*.
 
 Preprint: https://doi.org/10.5281/zenodo.23245322
 

@@ -31,6 +31,7 @@ execute:
 website:
   title: "PTSD Behavioral Markers: Supplemental Materials"
   navbar:
+    title: "PTSD Behavioral Markers"
     left:
       - href: index.qmd
         text: Home
